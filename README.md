@@ -2,7 +2,7 @@
 
 A research software pipeline for transforming free-text invasive coronary angiography reports into a structured, report-level registry. It implements the detection and phenotype extraction prompts from the original cath LLM pipeline, followed by parallel API processing and structured CSV generation.
 
-**Status:** collaborator pilot, not yet a validated public release. The software has an offline mock-API test; real model behavior, institutional deployment compatibility, and equivalence to the published registry must be assessed locally. Not intended for clinical decision-making.
+**Status:** The software has an offline mock-API test; real model behavior, institutional deployment compatibility, and equivalence to the published registry must be assessed locally. Not intended for clinical decision-making.
 
 ## 1. Repository contents
 
