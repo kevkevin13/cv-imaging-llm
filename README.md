@@ -2,7 +2,7 @@
 
 A research software pipeline for transforming free-text invasive coronary angiography reports into a structured, report-level registry. It implements the detection and phenotype extraction prompts from the original cath LLM pipeline, followed by parallel API processing and structured CSV generation.
 
-**Status (v0.2.1):** collaborator pilot. This is not a clinical validation or a benchmark of production-scale performance. Not intended for clinical decision-making.
+**Status (v0.2.1):** This release provides a reproducible, end-to-end pipeline for LLM-based coronary angiography registry development. The implementation has passed synthetic end-to-end testing with Azure OpenAI, including parallel processing, automatic retries, schema validation, resumability, and compatibility with the original registry format. Further clinical reproducibility and large-scale performance testing are planned.
 
 ## 1. Repository contents
 
