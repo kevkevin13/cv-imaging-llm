@@ -1,0 +1,52 @@
+# Copy to config.yaml. Paths are relative to this configuration file.
+work_dir: work/pilot
+seed: 12345
+input:
+  format: csv # csv or rpdr (TXT file/directory)
+  path: examples/synthetic_reports.csv
+  # Map canonical fields to your CSV column names. Optional columns may be absent.
+  columns:
+    report_id: report_id
+    text: report_text
+    EMPI: patient_id
+    MRN_Type: hospital
+    Report_Date_Time: report_date
+    Report_Description: report_description
+    MRN: mrn
+    EPIC_PMRN: epic_pmrn
+
+detect:
+  model: gpt-5-nano # Azure deployment name, not necessarily base model name
+  request_url: 'https://YOUR-RESOURCE.openai.azure.com/openai/deployments/YOUR-DETECT-DEPLOYMENT/chat/completions?api-version=YOUR-APPROVED-API-VERSION'
+  auth: api-key
+  api_key_env: CATH_API_KEY
+  max_chars: 12000
+  max_completion_tokens: 10000
+  reasoning_effort: low
+  confidence_threshold: 0.68
+  description_filter: false # recommended for a new site; true enables original MGB allowlist unless overridden
+  # report_descriptions: ['CARDIAC CATHETERIZATION', 'Coronary Angiogram']
+  requests_per_minute: 60
+  tokens_per_minute: 120000
+  concurrency: 4
+  max_attempts: 5
+  timeout_seconds: 180
+  progress_every: 10
+  # tokenizer_file: /approved/local/cl100k_base.tiktoken
+  # keyvault_name: YOUR-VAULT
+  # keyvault_secret_name: YOUR-SECRET-NAME
+extract:
+  model: gpt5.2
+  request_url: 'https://YOUR-RESOURCE.openai.azure.com/openai/deployments/YOUR-EXTRACT-DEPLOYMENT/chat/completions?api-version=YOUR-APPROVED-API-VERSION'
+  auth: api-key
+  api_key_env: CATH_API_KEY
+  max_chars: 14000
+  max_completion_tokens: 20000
+  reasoning_effort: none
+  temperature: 0
+  requests_per_minute: 60
+  tokens_per_minute: 120000
+  concurrency: 4
+  max_attempts: 5
+  timeout_seconds: 180
+  progress_every: 10
