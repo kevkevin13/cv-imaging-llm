@@ -4,6 +4,8 @@ A research software pipeline for transforming free-text invasive coronary angiog
 
 **Status (v0.2.1):** This release provides a reproducible, end-to-end pipeline for LLM-based coronary angiography registry development. The implementation has passed synthetic end-to-end testing with Azure OpenAI, including parallel processing, automatic retries, schema validation, resumability, and compatibility with the original registry format. Further clinical reproducibility and large-scale performance testing are planned.
 
+**Development and contributions:** Developed by the Fahed Lab at Massachusetts General Hospital and the Broad Institute, with contributions from Akl Fahed, Kelvin Supriami, Jennifer L. Halford, and Jose Roberto Tello-Ayala.
+
 ## 1. Repository contents
 
 | File | Role |
