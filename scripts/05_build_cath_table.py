@@ -18,7 +18,7 @@ Key behavior:
 """
 
 import json
-from common import cli, load_config, path, complete_results, write_summary
+from common import cli, load_config, path, complete_results, write_summary, request_index, valid_records
 import csv
 import argparse
 from collections import OrderedDict, Counter
@@ -698,12 +698,24 @@ def normalize_bucket(value: Any, unknown_label: str = "Unknown") -> str:
 
 def main():
     ap = cli(__doc__)
+    ap.add_argument("--allow-partial", action="store_true", help="Export validated rows only to a separately named partial registry")
     args = ap.parse_args()
     config = load_config(args.config)
     out_csv_path = path(config, 'cath_table.csv')
     out_audit_path = path(config, 'cath_table_audit_na.csv')
     # Validate all current requests before publishing the table.
-    result_records = complete_results(config, 'extract')
+    if path(config,'extract.lock').exists(): raise RuntimeError('Extraction is active or lock is stale; resolve before export')
+    idx = request_index(config, 'extract')
+    completed = {rec[2]['request_id'] for rec in valid_records(config, 'extract', idx)}
+    unresolved = set(idx) - completed
+    if unresolved and not args.allow_partial:
+        raise RuntimeError(f'extract: {len(unresolved)} unresolved requests; rerun parallel processor before continuing')
+    partial = bool(unresolved)
+    if partial:
+        out_csv_path = path(config, 'cath_table_partial.csv')
+        out_audit_path = path(config, 'cath_table_partial_audit_na.csv')
+        print(f'[warning] PARTIAL registry: {len(unresolved)} unresolved requests')
+    result_records = valid_records(config, 'extract', idx)
 
     rows = []
     audit_rows = []
@@ -961,6 +973,7 @@ def main():
                 rows[prev["index"]] = row
                 seen_report_keys[dedupe_key]["is_successful"] = True
 
+    if n_total != len(completed): raise RuntimeError("Result ledger changed during export")
     if n_errors or len(rows) != n_total:
         raise ValueError(f"Registry generation failed: {n_errors} errors, {len(rows)} rows for {n_total} validated requests")
     rows.sort(key=lambda row: row["input_line_no"])
@@ -1034,7 +1047,11 @@ def main():
     print(f"[stats] procedure_type_distribution={dict(proc_type_counts)}")
     print(f"[stats] planned_pci_distribution={dict(planned_pci_counts)}")
 
-    write_summary(config, "registry", {"validated_extractions": n_total, "registry_rows": len(rows_ok), "audit_rows": len(audit_rows)})
+    if partial:
+        with path(config, 'registry_partial_unresolved_requests.csv').open('w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f); w.writerow(['request_id','input_line_no'])
+            w.writerows((rid, line) for rid, line in idx.items() if rid in unresolved)
+    write_summary(config, "registry_partial" if partial else "registry", {"complete": not partial, "eligible_requests": len(idx), "unresolved_requests": len(unresolved), "validated_extractions": n_total, "registry_rows": len(rows_ok), "audit_rows": len(audit_rows)})
 
     # Token stats
     pt_stats = token_stats(prompt_tokens)

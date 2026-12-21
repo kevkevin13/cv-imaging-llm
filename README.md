@@ -2,7 +2,7 @@
 
 A research software pipeline for transforming free-text invasive coronary angiography reports into a structured, report-level registry. It implements the detection and phenotype extraction prompts from the original cath LLM pipeline, followed by parallel API processing and structured CSV generation.
 
-**Status:** The software has an offline mock-API test; real model behavior, institutional deployment compatibility, and equivalence to the published registry must be assessed locally. Not intended for clinical decision-making.
+**Status (v0.2.1):** collaborator pilot. A live Azure smoke test on five synthetic reports in the MGB Windows VM succeeded on December 21, 2026. This is not a clinical validation or a benchmark of production-scale performance. Not intended for clinical decision-making.
 
 ## 1. Repository contents
 
@@ -18,6 +18,9 @@ A research software pipeline for transforming free-text invasive coronary angiog
 | `requirements.txt` | Tested Python package versions |
 | `examples/` | Fully synthetic CSV and RPDR examples, plus mock expected output |
 | `tests/test_pipeline.py` | Offline integration and failure-recovery test |
+| `tests/test_registry_compatibility.py` | All-column regression against the original CSV converter |
+| `tests/legacy_fixture.json`, `tests/legacy_expected.csv` | Synthetic extraction fixtures and frozen original CSV output |
+| `docs/registry-format.md` | JSONL structure, CSV mapping and compatibility notes |
 
 Workflow:
 
@@ -98,7 +101,7 @@ For both `detect` and `extract`, set the actual Azure deployment name (`model`) 
 
 | Original scientific setting | Detection | Extraction |
 |---|---|---|
-| Deployment name in supplied scripts | `gpt-5-nano` | `gpt5.2` |
+| Deployment name in supplied scripts | `gpt-5-nano` | `gpt-5.2` |
 | Report text limit (characters) | 12,000 | 14,000 |
 | Maximum completion tokens | 10,000 | 20,000 |
 | Reasoning effort | `low` | `none` |
@@ -148,7 +151,7 @@ python scripts/04_parallel_processor.py --config config.yaml --stage extract
 python scripts/05_build_cath_table.py --config config.yaml
 ```
 
-The processor automatically resumes: rerun the same command with the same config/work directory if there are unresolved requests. Do not delete prior successful results. If the processor was forcibly terminated and a `detect.lock` or `extract.lock` remains, verify no process is using that work directory before removing the corresponding stale lock and restarting. The final registry is only generated once every queued extraction has a schema-valid completion. The extraction builder similarly requires every queued detection to be complete. Output records are not ordered by request order; linkage is by request identity and original input line. A response may be billed again if the API completed but the local result was not written before an interruption.
+The processor automatically resumes: rerun the same command with the same config/work directory if there are unresolved requests. Do not delete prior successful results. If the processor was forcibly terminated and a `detect.lock` or `extract.lock` remains, verify no process is using that work directory before removing the corresponding stale lock and restarting. By default the final registry is only generated once every queued extraction has a schema-valid completion. An explicit `--allow-partial` exports a separately named partial registry (see below). The extraction builder similarly requires every queued detection to be complete. Output records are not ordered by request order; linkage is by request identity and original input line. A response may be billed again if the API completed but the local result was not written before an interruption.
 
 For a limited detection-only smoke test on a bigger input, use `--limit 20` on step 2, in a **fresh** work directory; this selects the first 20 passing metadata screening, not a random sample. A preselected small CSV is preferable. For another batch or any changed input, prompt, model, endpoint or scientific setting, choose a new work directory and run the sequence from step 1. Never combine results from separate work directories.
 
@@ -189,11 +192,45 @@ The files `examples/expected_cath_table.csv` and `examples/expected_extraction.j
 Use only your institution's approved infrastructure, model endpoint, data-use permissions and retention policy. The processor removes the local metadata object from API requests, but **report text, report ID and a text hash remain in the prompt**. Text may contain identifying information. Every intermediate file, audit file, and final CSV is potentially sensitive; store in a restricted directory. Do not upload real reports, API results, screenshots, logs, patient identifiers, or credentials to GitHub. `.gitignore` is a convenience, not an access control; inspect staged files before committing. The demo data are fictional.
 
 Compared with the supplied historical production scripts:
-- Preserved the detection system prompt and extraction system prompt/schema exactly, except the detection JSON schema now permits `incomplete` as agreed.
+- Preserved the detection system prompt and extraction system prompt/schema from the supplied historical Python scripts exactly, except the detection JSON schema now permits `incomplete` as agreed. The original extraction script includes vasospasm and microvascular disease flags in addition to CABG, SCAD and CTO; both are retained. The shorter manuscript prompt transcription omitted those two rules.
 - Replaced line-count resume with identity-based resume, using a SHA-256 fingerprint of payload, local metadata and endpoint; only successful nontruncated responses that pass local schema validation are cached. Failures remain auditable and are retried on restart.
 - Replaced Windows/institution-specific paths with YAML configuration and a portable input converter. Retained original character limits and extraction threshold. The RPDR parser was reconstructed from the historical metadata format, not copied verbatim.
 - Require report ID, line position and text hash consistency before extraction. Validate completion before passing stages. Retain all input rows with repeated report IDs rather than collapsing solely by ID.
 - Retained original flat-table clinical transformation logic, adding ISO date parsing and completeness enforcement. This does not revalidate scientific accuracy.
-- Batch parallelism is implemented with bounded asynchronous workers and a single append-only ledger per stage; no separate file-splitting/merging scripts are required. Large runs and production Azure compatibility have not yet been benchmarked.
+- Batch parallelism is implemented with bounded asynchronous workers and a single append-only ledger per stage; no separate file-splitting/merging scripts are required. The five-report Azure smoke test succeeded; large runs of this revised implementation have not yet been benchmarked.
 
 Before a public release, obtain institutional approval, confirm the exact production versions/settings against the manuscript, compare local pilot outputs against the original pipeline, benchmark on realistic volume, and add the approved license, citation and author information. No license is asserted in this draft.
+
+## v0.2 — Diagnostics and partial export
+
+Existing v0.1 run directories remain compatible when the original configuration is preserved: request payloads, schema, identity algorithm and ledger layout are unchanged. Stop all processing before replacing scripts. Keep the local `config.yaml` and work directory unchanged; do not regenerate requests to resume. Replace `scripts/04_parallel_processor.py`, `scripts/common.py`, and `scripts/05_build_cath_table.py` together.
+
+Before installing packages in restricted environments, check the existing environment and run the offline test. The MGB pilot passed the offline test under Python 3.12.5, aiohttp 3.10.3, PyYAML 6.0.2 and jsonschema 4.23.0. The subsequent v0.2 live synthetic pilot succeeded in that VM without a successful package upgrade. The pinned development requirements remain unchanged; do not force an upgrade of institutional packages. Optional authentication/tokenizer dependencies may already be installed. To inspect installed versions without downloading packages, run `python -m pip show aiohttp PyYAML jsonschema azure-identity azure-keyvault-secrets tiktoken` and `python -m pip check`. A restricted package mirror may refuse newer versions; use your institution-approved environment rather than bypassing the mirror.
+
+For each stage, `progress_every_seconds` defaults to 60 (0 disables the heartbeat); `rate_limit_cooldown_seconds` defaults to 15. HTTP 429 pauses new requests across the workers in the same invocation, honoring longer Retry-After or retry-after-ms values. In-flight calls are not canceled. Timestamped request starts, retries, sanitized HTTP error codes, schema paths, truncation and progress go to the console and `<stage>_processing.log`. The summary reports `peak_in_flight`, observed token usage (including rejected responses when usage is supplied), and invocation throughput. These are not billing totals. `attempt_errors` preserves sanitized errors in each new ledger record. `<stage>_unresolved_requests.csv` lists the currently unresolved request identities and latest errors. Each invocation resets the usage and peak-concurrency counters, while the text log is appended. Earlier generic errors cannot be reconstructed; retry to obtain new diagnostic details. Do not share logs or ledgers publicly.
+
+Resume with the same config:
+
+```powershell
+python scripts/04_parallel_processor.py --config config.yaml --stage extract
+```
+
+If unresolved requests remain, inspect `extract_processing.log` and `extract_unresolved_requests.csv`. Do not modify schema, model parameters or request identities to force a pass.
+
+Strict export remains the default. To inspect the valid subset after processing stops:
+
+```powershell
+python scripts/05_build_cath_table.py --config config.yaml --allow-partial
+```
+
+If incomplete, this writes `cath_table_partial.csv`, `registry_partial_unresolved_requests.csv`, and `registry_partial_summary.json` (and a partial missingness audit if applicable). It does not overwrite the full registry. The completeness denominator is the queued extraction requests, not all original reports. After resolving failures, run the standard export command; older partial snapshots may remain and should not be used as the final registry. Do not export while processing is running.
+
+## v0.2.1 — Registry compatibility release
+
+No changes to the runtime scripts, request identities, prompts or model schemas relative to v0.2. This release adds documentation and a frozen CSV regression fixture generated by the final historical `build_cath_table.py` using four fictional extraction objects. The offline test checks equality of all 64 column names, their order and all values after converting the same extraction objects from the new four-element JSONL ledger. The new converter sorts by input line; comparison with historical exports may require sorting by the same key.
+
+Live v0.2 pilot, December 21, 2026 (MGB Windows VM, five synthetic inputs): detection 5/5 valid, 3 eligible for extraction, 3/3 valid extractions after one schema-validation retry, 3 CSV rows, zero unresolved requests, and a repeat extraction invocation made zero API calls. Peak in-flight requests were 2 for detection and 3 for extraction. These observations were recorded from the operator's console output; the v0.2.1 package was tested offline, not separately rerun against Azure.
+
+The legacy table remains schema version `v1.3`. Numeric PCI fields are optional in the unchanged extraction schema, but if present must have their specified numeric types; JSON null is not accepted for those fields. Do not change the schema merely to accept a failed response. See [registry format](docs/registry-format.md) for the exact mapping and limitations.
+
+To publish an update to an existing GitHub repository, extract the ZIP locally and copy its contents (including hidden `.gitignore` and `.env.example`) into the repository root, replacing tracked pipeline files. Retain your private `config.yaml` and work directories locally; never upload them. Review the diff and staged files before committing. A new collaborator should copy `config.example.yaml` to `config.yaml`, configure an approved endpoint, and use a fresh work directory.

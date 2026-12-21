@@ -87,13 +87,21 @@ def validator(schema_text):
 def validate_response(payload,response,stage):
     if not isinstance(response,dict) or 'error' in response: raise ValueError('API error or non-object response')
     try:
-        choice=response['choices'][0]
-        if choice.get('finish_reason')!='stop': raise ValueError('Completion did not finish normally')
-        if choice['message'].get('refusal'): raise ValueError('Model refusal')
-        parsed=json.loads(choice['message']['content'],parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Nonfinite JSON')))
-    except (KeyError,IndexError,TypeError,ValueError): raise ValueError('Missing, refused, truncated or invalid JSON completion') from None
+        choice=response['choices'][0]; message=choice['message']; finish=choice.get('finish_reason')
+    except (KeyError,IndexError,TypeError,AttributeError): raise ValueError('Missing completion') from None
+    if finish!='stop':
+        raise ValueError('Truncated completion (finish_reason=length)' if finish=='length' else 'Completion did not finish normally')
+    if not isinstance(message,dict): raise ValueError('Missing message')
+    if message.get('refusal'): raise ValueError('Model refusal')
+    try: parsed=json.loads(message['content'],parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Nonfinite JSON')))
+    except (KeyError,TypeError,ValueError): raise ValueError('Invalid model JSON') from None
     v=validator(canonical(payload['response_format']['json_schema']['schema']))
-    if not v.is_valid(parsed): raise ValueError('Model output fails JSON schema validation')
+    errors=[]
+    for e in v.iter_errors(parsed):
+        # Only schema paths, never instance values or arbitrary model keys.
+        errors.append('/'+'/'.join(map(str,e.absolute_schema_path)))
+        if len(errors)>=10: break
+    if errors: raise ValueError('Schema validation failed: '+ '; '.join(errors))
     if stage=='detect' and (parsed['is_cath']!=(parsed['label']=='cath') or not 0<=parsed['confidence']<=1): raise ValueError('Inconsistent detection label or confidence')
     return parsed
 

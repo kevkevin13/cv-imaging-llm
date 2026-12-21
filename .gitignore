@@ -1,0 +1,27 @@
+# Default deny clinical data and local configuration
+work/
+data/
+artifacts/
+config.yaml
+config.local*.yaml
+.env
+.env.*
+!.env.example
+*.jsonl
+*.csv
+*.tsv
+*.txt
+*.xlsx
+*.rds
+*.log
+*.lock
+!requirements.txt
+!examples/synthetic_reports.csv
+!examples/expected_cath_table.csv
+!examples/synthetic_rpdr.txt
+!examples/expected_extraction.jsonl
+__pycache__/
+*.pyc
+.venv/
+
+!tests/legacy_expected.csv

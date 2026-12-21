@@ -1,0 +1,663 @@
+[
+  {
+    "metadata": {
+      "stage": "extract",
+      "report_id": "SYN001",
+      "input_line_no": 1,
+      "cache_key": "fixture1",
+      "EMPI": "P001",
+      "MRN": "001",
+      "EPIC_PMRN": "0001",
+      "MRN_Type": "ExampleHospital",
+      "Report_Date_Time": "01/01/2025 12:00:00 PM"
+    },
+    "extraction": {
+      "dominance_overall": "Right",
+      "vessels": {
+        "LM": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "stenoses": [
+            {
+              "percent": 0,
+              "lesion_descriptors": [],
+              "extrapolated": false,
+              "location_text": ""
+            }
+          ]
+        },
+        "LAD": {
+          "morphology": [
+            "Not_Stated",
+            "Tortuous"
+          ],
+          "max_stenosis": 80,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 80,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              },
+              {
+                "percent": 80,
+                "extrapolated": true,
+                "lesion_descriptors": [
+                  "Diffuse"
+                ]
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 50,
+                "extrapolated": false,
+                "location_text": "D1",
+                "lesion_descriptors": [
+                  "Focal"
+                ]
+              }
+            ]
+          }
+        },
+        "LCX": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "RCA": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "RAMUS": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": null,
+          "stenoses": []
+        }
+      },
+      "pci": {
+        "performed": false,
+        "stent_deployed": false,
+        "procedures": []
+      },
+      "isr": {
+        "present": "true",
+        "lesions": [
+          {
+            "vessel": "LAD",
+            "segment": "Prox",
+            "percent": "80",
+            "location_text": "prox LAD",
+            "evidence": "synthetic ISR"
+          }
+        ]
+      },
+      "reason_for_cath": {
+        "category": "Stable_CAD"
+      },
+      "procedure_classification": "Dx_only",
+      "planned_pci": false,
+      "cabg_present": 1,
+      "scad_present": 0,
+      "vasospasm_present": 0,
+      "microvascular_disease_present": 0,
+      "chronic_total_occlusion_present": 0
+    }
+  },
+  {
+    "metadata": {
+      "stage": "extract",
+      "report_id": "SYN002",
+      "input_line_no": 2,
+      "cache_key": "fixture2",
+      "EMPI": "P002",
+      "MRN": "002",
+      "EPIC_PMRN": "0002",
+      "MRN_Type": "ExampleHospital",
+      "Report_Date_Time": "01/02/2025 12:00:00 PM"
+    },
+    "extraction": {
+      "dominance_overall": "Left",
+      "vessels": {
+        "LM": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "stenoses": [
+            {
+              "percent": 0,
+              "lesion_descriptors": [],
+              "extrapolated": false,
+              "location_text": ""
+            }
+          ]
+        },
+        "LAD": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "LCX": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "RCA": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "RAMUS": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "stenoses": [
+            {
+              "percent": 0,
+              "lesion_descriptors": [],
+              "extrapolated": false,
+              "location_text": ""
+            }
+          ]
+        }
+      },
+      "pci": {
+        "performed": false,
+        "stent_deployed": false,
+        "procedures": []
+      },
+      "isr": {
+        "present": "false",
+        "lesions": []
+      },
+      "reason_for_cath": {
+        "category": "null"
+      },
+      "procedure_classification": "Dx_only",
+      "planned_pci": true,
+      "cabg_present": 0,
+      "scad_present": 0,
+      "vasospasm_present": 0,
+      "microvascular_disease_present": 0,
+      "chronic_total_occlusion_present": 0
+    }
+  },
+  {
+    "metadata": {
+      "stage": "extract",
+      "report_id": "SYN005",
+      "input_line_no": 3,
+      "cache_key": "fixture3",
+      "EMPI": "P003",
+      "MRN": "003",
+      "EPIC_PMRN": "0003",
+      "MRN_Type": "ExampleHospital",
+      "Report_Date_Time": "01/03/2025 12:00:00 PM"
+    },
+    "extraction": {
+      "dominance_overall": "Right",
+      "vessels": {
+        "LM": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": null,
+          "stenoses": [],
+          "vessel_level_findings": [
+            "not injected"
+          ]
+        },
+        "LAD": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": null,
+          "segments": {
+            "Prox": [],
+            "Mid": [],
+            "Dist": [],
+            "Branch": []
+          },
+          "vessel_level_findings": [
+            "not injected"
+          ]
+        },
+        "LCX": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": null,
+          "segments": {
+            "Prox": [],
+            "Mid": [],
+            "Dist": [],
+            "Branch": []
+          },
+          "vessel_level_findings": [
+            "not injected"
+          ]
+        },
+        "RCA": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 90,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 90,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "RAMUS": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": null,
+          "stenoses": []
+        }
+      },
+      "pci": {
+        "performed": true,
+        "stent_deployed": true,
+        "procedures": [
+          {
+            "vessel": "RCA",
+            "segment": "Mid",
+            "procedure_type": "STENT",
+            "type": "DES",
+            "stent_diameter_mm": 3.5,
+            "stent_length_mm": 18,
+            "balloon_diameter_mm": 3,
+            "balloon_max_pressure_atm": 12,
+            "residual_percent": 0,
+            "device_name": "Synthetic device",
+            "target_description": "mid RCA",
+            "result": "success"
+          }
+        ]
+      },
+      "isr": {
+        "present": "null",
+        "lesions": []
+      },
+      "reason_for_cath": {
+        "category": "NSTEMI"
+      },
+      "procedure_classification": "Dx_plus_IV",
+      "planned_pci": false,
+      "cabg_present": 0,
+      "scad_present": 1,
+      "vasospasm_present": 1,
+      "microvascular_disease_present": 1,
+      "chronic_total_occlusion_present": 1
+    }
+  },
+  {
+    "metadata": {
+      "stage": "extract",
+      "report_id": "SYN006",
+      "input_line_no": 4,
+      "cache_key": "fixture4",
+      "EMPI": "P004",
+      "MRN": "004",
+      "EPIC_PMRN": "0004",
+      "MRN_Type": "ExampleHospital",
+      "Report_Date_Time": "01/04/2025 12:00:00 PM"
+    },
+    "extraction": {
+      "dominance_overall": "null",
+      "vessels": {
+        "LM": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 40,
+          "stenoses": [
+            {
+              "percent": 40,
+              "extrapolated": true,
+              "location_text": "ostium",
+              "lesion_descriptors": [
+                "Calcified"
+              ]
+            }
+          ]
+        },
+        "LAD": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 80,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 80,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "LCX": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "RCA": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": 0,
+          "segments": {
+            "Prox": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Mid": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Dist": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ],
+            "Branch": [
+              {
+                "percent": 0,
+                "lesion_descriptors": [],
+                "extrapolated": false
+              }
+            ]
+          }
+        },
+        "RAMUS": {
+          "morphology": [
+            "Not_Stated"
+          ],
+          "max_stenosis": null,
+          "stenoses": []
+        }
+      },
+      "pci": {
+        "performed": false,
+        "stent_deployed": false,
+        "procedures": []
+      },
+      "isr": {
+        "present": "null",
+        "lesions": []
+      },
+      "reason_for_cath": {
+        "category": "Stable_CAD"
+      },
+      "procedure_classification": "Dx_only",
+      "planned_pci": false,
+      "cabg_present": 0,
+      "scad_present": 0,
+      "vasospasm_present": 0,
+      "microvascular_disease_present": 0,
+      "chronic_total_occlusion_present": 0
+    }
+  }
+]
