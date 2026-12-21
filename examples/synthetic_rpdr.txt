@@ -1,0 +1,5 @@
+P001|E001|ExampleHospital|M001|SYN001|1/1/2025 12:00:00 PM|CARDIAC CATHETERIZATION|F|MCAR:CATH01|Indication: stable angina.
+Coronary angiography: normal LM; 80% proximal LAD stenosis; normal LCX and RCA. Right dominant.
+[report_end]
+P004|E004|ExampleHospital|M004|SYN004|1/4/2025 12:00:00 PM|CARDIAC CATHETERIZATION|F|MCAR:CATH01|Report not finalized.
+[report_end]

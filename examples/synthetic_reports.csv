@@ -1,0 +1,6 @@
+report_id,patient_id,hospital,report_date,report_description,report_text
+SYN001,P001,ExampleHospital,2025-01-01,CARDIAC CATHETERIZATION,Indication: stable angina. Coronary angiography: normal LM; 80% proximal LAD stenosis; normal LCX and RCA. Right dominant. No intervention performed.
+SYN002,P002,ExampleHospital,2025-01-02,CARDIAC CATHETERIZATION,Indication: abnormal stress test. Normal epicardial coronary arteries. Left dominant. Diagnostic angiography only.
+SYN003,P003,ExampleHospital,2025-01-03,Right Heart Catheterization,Right heart catheterization with PA pressure and thermodilution cardiac output. No coronary angiography.
+SYN004,P004,ExampleHospital,2025-01-04,CARDIAC CATHETERIZATION,Report not finalized.
+SYN005,P005,ExampleHospital,2025-01-05,CARDIAC CATHETERIZATION,Indication: NSTEMI. RCA 90% mid stenosis. RCA treated with drug eluting stent. Left coronary system not injected. Right dominant.
